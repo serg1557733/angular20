@@ -1,11 +1,34 @@
 <h1>Books</h1>
-<ul>
-  @let books = books$ | async; @for (book of books; track book.isbn) {
-  <li>
-    <span>{{ book.title }}</span> - <small>{{ book.subtitle }}</small>
-  </li>
-  } @if (books; as booker){
-  <p>{{ books[0].title }}</p>
-  <p>{{ booker[0].title }}</p>
+<div class="table-container">
+  @if (books.hasValue()){
+  <p-table [value]="books" [tableStyle]="{ 'min-width': '100%' }">
+    <ng-template #header>
+      <tr>
+        <th>ISBN</th>
+        <th>TITEL</th>
+        <th>Author</th>
+        <th>IMAGE</th>
+        <th>Price</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-book>
+      <tr>
+        <td>{{ book.isbn }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>
+          <img [src]="book.cover" [alt]="book.name" class="w-24 rounded" />
+        </td>
+        <td>{{ book.price }}</td>
+      </tr>
+    </ng-template>
+    <ng-template #footer>
+      <tr>
+        <td colspan="6">
+          In total there are {{ books ? books.length : 0 }} books.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
   }
-</ul>
+</div>
