@@ -1,8 +1,10 @@
 <h1>BOOKS</h1>
 <div class="table-container">
   @if (books.isLoading()) {
-  <h2>LOADING...</h2>
-<p-progress-spinner></p-progress-spinner>
+    <div>
+      <h2>LOADING...</h2>
+      <p-progress-spinner/>
+    </div>
 
 }@else if (books.hasValue()){
   <p-table [value]="books.value()"
@@ -45,10 +47,10 @@
         <td>{{ book.isbn }}</td>
         <td>{{ book.title }}</td>
         <td>{{ book.author }}</td>
-        <td>
+        <td style="{width: 100px; height: 45px}">
           <img [src]="book.cover" [alt]="book.name" class="w-24 rounded" />
         </td>
-        <td>{{ book.price }}</td>
+        <td [style.text-align]="'end'" >{{ book.price | currency }}</td>
       </tr>
     </ng-template>
 
