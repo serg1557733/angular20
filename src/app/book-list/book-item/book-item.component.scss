@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  > div {
+    display: flex;
+
+    > span:not(:first-child):not(:last-child) {
+      font-weight: bold;
+    }
+  }
+}

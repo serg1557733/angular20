@@ -1,0 +1,8 @@
+@let book=bookItem();
+  <span>{{ book.isbn }}</span>
+  <span>{{ book.title }}</span>
+  <span>{{ book.author }}</span>
+  <span style="{width: 100px; height: 45px}">
+    <img [src]="book.cover" [alt]="book.name" />
+  </span>
+  <span [style.text-align]="'end'" >{{ book.price | currency }}</span>

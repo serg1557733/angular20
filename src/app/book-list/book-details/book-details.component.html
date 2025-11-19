@@ -1,0 +1,14 @@
+
+@if (this.bookInfo.value(); as book){
+
+<div >
+  <p>{{ book.isbn }}</p>
+  <p>{{ book.title }}</p>
+  <p>{{ book.author }}</p>
+  <p>{{ book.subtitle }}</p>
+  <p style="{width: 100px; height: 45px}">
+    <img [src]="book.cover" [alt]="book.name" class="w-24 rounded" />
+  </p>
+  <p [style.text-align]="'end'" >{{ book.price | currency }}</p>
+</div>
+}

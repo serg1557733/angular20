@@ -9,13 +9,14 @@
 }@else if (books.hasValue()){
   <p-table [value]="books.value()"
            [paginator]="true"
-           [rows]="5"
-           [scrollable]="true"
+           [rows]="10"
+           [scrollable]="'flex'"
            [scrollHeight]="'88vh'"
            [rowsPerPageOptions]="[5, 10, 15]"
+           [expandedRowKeys]="expandedRows"
   >
     <ng-template #header>
-      <tr>
+      <tr >
         <th pSortableColumn="isbn">
           <div>
             ISBN
@@ -35,25 +36,32 @@
           <p-sortIcon field="title" />
         </div>
         </th>
-        <th>IMAGE</th>
         <th pSortableColumn="price">   <div>
           Price
           <p-sortIcon field="price" />
         </div></th>
+        <th>Show</th>
       </tr>
     </ng-template>
-    <ng-template #body let-book>
-      <tr>
+    <ng-template #body let-book >
+
+      <tr >
         <td>{{ book.isbn }}</td>
         <td>{{ book.title }}</td>
         <td>{{ book.author }}</td>
-        <td style="{width: 100px; height: 45px}">
-          <img [src]="book.cover" [alt]="book.name" class="w-24 rounded" />
-        </td>
         <td [style.text-align]="'end'" >{{ book.price | currency }}</td>
+        <td>
+        <p-button (onClick)="showBook(book)" [variant]="" type="button" [rounded]="true" [icon]="'pi pi-chevron-down'"/>
+      </td>
       </tr>
     </ng-template>
-
+    <ng-template #expandedrow let-book>
+      <tr>
+        <td colspan="4">
+          <app-book-item [bookItem]="book"/>
+        </td>
+      </tr>
+    </ng-template>>
   </p-table>
   } @else {
   <h3>{{books.error()}}</h3>

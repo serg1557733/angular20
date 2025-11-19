@@ -2,6 +2,7 @@ export interface Book {
   readonly title?: string;
   readonly subtitle?: string;
   readonly isbn?: string;
+  readonly name?: string;
   readonly abstract?: string;
   readonly author?: string;
   readonly publisher?: string;
