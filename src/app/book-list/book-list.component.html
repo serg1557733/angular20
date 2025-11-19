@@ -1,14 +1,43 @@
-<h1>Books</h1>
+<h1>BOOKS</h1>
 <div class="table-container">
-  @if (books.hasValue()){
-  <p-table [value]="books" [tableStyle]="{ 'min-width': '100%' }">
+  @if (books.isLoading()) {
+  <h2>LOADING...</h2>
+<p-progress-spinner></p-progress-spinner>
+
+}@else if (books.hasValue()){
+  <p-table [value]="books.value()"
+           [paginator]="true"
+           [rows]="5"
+           [scrollable]="true"
+           [scrollHeight]="'88vh'"
+           [rowsPerPageOptions]="[5, 10, 15]"
+  >
     <ng-template #header>
       <tr>
-        <th>ISBN</th>
-        <th>TITEL</th>
-        <th>Author</th>
+        <th pSortableColumn="isbn">
+          <div>
+            ISBN
+            <p-sortIcon field="isbn" />
+          </div>
+        </th>
+
+        <th pSortableColumn="title">
+
+          <div>TITEL
+            <p-sortIcon field="title" />
+          </div>
+        </th>
+        <th pSortableColumn="author">
+          <div>
+                Author
+          <p-sortIcon field="title" />
+        </div>
+        </th>
         <th>IMAGE</th>
-        <th>Price</th>
+        <th pSortableColumn="price">   <div>
+          Price
+          <p-sortIcon field="price" />
+        </div></th>
       </tr>
     </ng-template>
     <ng-template #body let-book>
@@ -22,13 +51,11 @@
         <td>{{ book.price }}</td>
       </tr>
     </ng-template>
-    <ng-template #footer>
-      <tr>
-        <td colspan="6">
-          In total there are {{ books ? books.length : 0 }} books.
-        </td>
-      </tr>
-    </ng-template>
+
   </p-table>
-  }
+  } @else {
+  <h3>{{books.error()}}</h3>
+}
+
 </div>
+

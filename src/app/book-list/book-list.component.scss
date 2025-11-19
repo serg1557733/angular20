@@ -1,14 +1,19 @@
 :host {
+
+
+
+  p-table {
+    width: 100%;
+  }
+
   .table {
     &-container {
       display: flex;
       flex-grow: 1;
-      height: 99vh;
+      min-height: 0;
       overflow: hidden;
+      height: 95vh;
     }
   }
 
-  p-table {
-    overflow: auto;
-  }
 }
